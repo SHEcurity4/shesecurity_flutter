@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shecurity/login.dart';
 
 final Dio dio = Dio();
-  final String url = "http://192.168.1.33:5000";
+  final String url = "http://192.168.1.2:5000";
 
 
 Future<void> Registerapi({

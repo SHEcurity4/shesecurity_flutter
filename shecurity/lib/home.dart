@@ -5,6 +5,7 @@ import 'package:shecurity/BookCounsellor.dart';
 import 'package:shecurity/complaint.dart';
 import 'package:shecurity/emergencycontact.dart';
 import 'package:shecurity/feedback.dart';
+import 'package:shecurity/history.dart';
 import 'package:shecurity/login.dart';
 
 class HomePage extends StatefulWidget {
@@ -130,6 +131,16 @@ class _HomePageState extends State<HomePage> {
                 "SHEcurity App",
                 style: TextStyle(color: Colors.white, fontSize: 22),
               ),
+            ),ListTile(
+              leading: const Icon(Icons.logout, color: Colors.red),
+              title: const Text("Booking History"),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => History()),
+                
+                );
+              },
             ),
             ListTile(
               leading: const Icon(Icons.logout, color: Colors.red),
