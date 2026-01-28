@@ -137,6 +137,8 @@ class _ComplaintsState extends State<Complaints> {
         backgroundColor: const Color.fromARGB(255, 203, 178, 127),
       ),
       body: Container(
+        height: double.infinity,
+        width: double.infinity,
         // Set background image
         decoration: const BoxDecoration(
           image: DecorationImage(

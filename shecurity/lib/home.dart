@@ -68,25 +68,66 @@ class _HomePageState extends State<HomePage> {
     if (!mounted) return;
     setState(() {});
   }
+Future<void> _sendSOS() async {
+  if (!mounted) return;
 
-  Future<void> _sendSOS() async {
-    if (!mounted) return;
-
-    if (sosActive) {
-      await emergencyService.stopSOS();
-      setState(() {
-        sosActive = false;
-        sosCount = 0;
-      });
-      return;
-    }
-
-    await _fetchEmergencyContacts();
-    if (emergencyNumbers.isEmpty) return;
-
-    setState(() => sosActive = true);
-    await emergencyService.startSOS(emergencyNumbers);
+  // If SOS already active → stop it
+  if (sosActive) {
+    await emergencyService.stopSOS();
+    setState(() {
+      sosActive = false;
+      sosCount = 0;
+    });
+    return;
   }
+
+  // 🔐 STEP 1: Check SMS permission
+  final hasPermission = await emergencyService.checkSmsPermission();
+
+  // 🔁 STEP 2: If not granted, ask AGAIN and stop
+  if (!hasPermission) {
+    await emergencyService.requestSmsPermission();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("⚠️ SMS permission required. Please allow and press SOS again."),
+      ),
+    );
+    return; // 🚨 DO NOT START SOS
+  }
+
+  // 📞 STEP 3: Fetch numbers
+  await _fetchEmergencyContacts();
+  if (emergencyNumbers.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("⚠️ No emergency contacts found")),
+    );
+    return;
+  }
+
+  // ✅ STEP 4: Permission granted → start SOS
+  setState(() => sosActive = true);
+  await emergencyService.startSOS(emergencyNumbers);
+}
+
+  // Future<void> _sendSOS() async {
+  //   if (!mounted) return;
+
+  //   if (sosActive) {
+  //     await emergencyService.stopSOS();
+  //     setState(() {
+  //       sosActive = false;
+  //       sosCount = 0;
+  //     });
+  //     return;
+  //   }
+
+  //   await _fetchEmergencyContacts();
+  //   if (emergencyNumbers.isEmpty) return;
+
+  //   setState(() => sosActive = true);
+  //   await emergencyService.startSOS(emergencyNumbers);
+  // }
 
   @override
   Widget build(BuildContext context) {

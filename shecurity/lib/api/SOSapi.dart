@@ -107,7 +107,7 @@ class EmergencyService {
         // Combine all categories into one list
         List<dynamic> allNumbers = [
           ...(data['teacher_numbers'] ?? []),
-          ...(data['police_numbers'] ?? []),
+          // ...(data['police_numbers'] ?? []),
           ...(data['emergency_numbers'] ?? []),
         ];
         
@@ -157,9 +157,62 @@ class EmergencyService {
     }
   }
 
+//   Future<void> startSOS(List<String> emergencyNumbers) async {
+//     if (_isSosActive) {
+//       print("⚠️ SOS is already active");
+//       return;
+//     }
+
+//     _isSosActive = true;
+//     _sosCount = 0;
+
+//     String location = await getCurrentLocation();
+
+//     String baseMessage = """
+// 🚨 EMERGENCY SOS ALERT! 🚨
+
+// I need immediate help!
+// $location
+
+// Time: ${DateTime.now()}
+// This is an automated emergency message.
+// Please contact authorities immediately!
+// """;
+
+//     print("🚨 Starting SOS with ${emergencyNumbers.length} contacts");
+//     print("📍 Location: $location");
+
+//     try {
+//       await platform.invokeMethod("sendSOS", {
+//         "phoneNumbers": emergencyNumbers,
+//         "message": baseMessage,
+//       });
+
+//       print("✅ SOS started successfully with ${emergencyNumbers.length} contacts");
+//     } catch (e) {
+//       print("❌ Error starting SOS: $e");
+//       _isSosActive = false;
+//       _smsStatusController.add({
+//         "type": "error",
+//         "error": "Failed to start SOS: $e",
+//       });
+//     }
+//   }
+// ...existing code...
   Future<void> startSOS(List<String> emergencyNumbers) async {
     if (_isSosActive) {
       print("⚠️ SOS is already active");
+      return;
+    }
+
+    // Filter out unwanted numbers (remove +112 / 112)
+    final filteredNumbers = emergencyNumbers.where((n) {
+      final cleaned = n.toString().replaceAll(RegExp(r'\D'), '');
+      return cleaned != '112';
+    }).toList();
+
+    if (filteredNumbers.isEmpty) {
+      print("⚠️ No valid emergency numbers to send (all were filtered out)");
       return;
     }
 
@@ -175,20 +228,21 @@ I need immediate help!
 $location
 
 Time: ${DateTime.now()}
-This is an automated emergency message.
+This is an automated emergency message.Dont reply. its for an Academic project
 Please contact authorities immediately!
 """;
 
-    print("🚨 Starting SOS with ${emergencyNumbers.length} contacts");
+    print("🚨 Starting SOS with ${filteredNumbers.length} contacts (original: ${emergencyNumbers.length})");
     print("📍 Location: $location");
+    print("📲 Sending phoneNumbers: $filteredNumbers");
 
     try {
       await platform.invokeMethod("sendSOS", {
-        "phoneNumbers": emergencyNumbers,
+        "phoneNumbers": filteredNumbers,
         "message": baseMessage,
       });
 
-      print("✅ SOS started successfully with ${emergencyNumbers.length} contacts");
+      print("✅ SOS started successfully with ${filteredNumbers.length} contacts");
     } catch (e) {
       print("❌ Error starting SOS: $e");
       _isSosActive = false;
@@ -198,7 +252,7 @@ Please contact authorities immediately!
       });
     }
   }
-
+// ...existing code...
   Future<void> stopSOS() async {
     if (!_isSosActive) {
       return;

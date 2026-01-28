@@ -26,7 +26,7 @@ class _ViewComplaintsState extends State<ViewComplaints> {
   // Fetch complaints from API
   Future<void> fetchComplaints() async {
     try {
-      final response = await _dio.get("$url/complaintsteacher/");
+      final response = await _dio.get("$url/complaintslawyer/");
       print(response.data);
       if (response.statusCode == 200 || response.statusCode == 201) {
         setState(() {

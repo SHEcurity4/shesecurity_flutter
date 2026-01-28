@@ -145,7 +145,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> fetchChats() async {
     try {
       final response = await dio.get(
-        '$url/chat/${widget.requestId}',
+        '$url/chat/${widget.requestId}/',
       );
 
       setState(() {
@@ -163,7 +163,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
     try {
       await dio.post(
-        '$url/chat/${widget.requestId}',
+        '$url/chat/${widget.requestId}/',
         data: {
           "sender": "user", // MUST be "user" or "counsellor"
           "message": msg,

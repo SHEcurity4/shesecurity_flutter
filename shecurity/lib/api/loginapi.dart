@@ -58,20 +58,20 @@ Future<void> Loginapi(Map<String, dynamic> data, BuildContext context) async {
           MaterialPageRoute(builder: (context) => const HomePage()),(Route)=> false
         );
       } else if (role == 'teacher') {
-        Navigator.pushReplacement(
+        Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => const TeacherHomePage()),
+          MaterialPageRoute(builder: (context) => const TeacherHomePage()),(Route)=> false
         );
       } else if (role == 'lawyer') {
-        Navigator.pushReplacement(
+        Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => const LawyerHomePage()),
+          MaterialPageRoute(builder: (context) => const LawyerHomePage()),(Route)=> false
         );
         
       }else if (role == 'police') {
-        Navigator.pushReplacement(
+        Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) =>  PoliceHomePage()),
+          MaterialPageRoute(builder: (context) =>  PoliceHomePage()),(Route)=> false
         );}
       else {
         // Default case
